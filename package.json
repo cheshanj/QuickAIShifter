@@ -1,0 +1,126 @@
+{
+  "name": "quick-agent-shifting",
+  "displayName": "Quick Agent Shifting",
+  "description": "VS Code-first handoff manager for switching between AI roles and models.",
+  "version": "0.1.0",
+  "publisher": "bigfoot-local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:quickAgentShift.pickRole",
+    "onCommand:quickAgentShift.generateSolReview",
+    "onCommand:quickAgentShift.generateTerraImplement",
+    "onCommand:quickAgentShift.generateFableReview",
+    "onCommand:quickAgentShift.generateOpusPlan",
+    "onCommand:quickAgentShift.generateCodexImplement",
+    "onCommand:quickAgentShift.openCurrentTask",
+    "onCommand:quickAgentShift.openSessionsFolder"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickAgentShift.pickRole",
+        "title": "Quick Shift: Pick Role"
+      },
+      {
+        "command": "quickAgentShift.generateSolReview",
+        "title": "Quick Shift: Sol Review"
+      },
+      {
+        "command": "quickAgentShift.generateTerraImplement",
+        "title": "Quick Shift: Terra Implement"
+      },
+      {
+        "command": "quickAgentShift.generateFableReview",
+        "title": "Quick Shift: Fable Final Review"
+      },
+      {
+        "command": "quickAgentShift.generateOpusPlan",
+        "title": "Quick Shift: Opus Plan"
+      },
+      {
+        "command": "quickAgentShift.generateCodexImplement",
+        "title": "Quick Shift: Codex Implement"
+      },
+      {
+        "command": "quickAgentShift.openCurrentTask",
+        "title": "Quick Shift: Open Current Task"
+      },
+      {
+        "command": "quickAgentShift.openSessionsFolder",
+        "title": "Quick Shift: Open Sessions Folder"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "quickAgentShift.pickRole",
+        "key": "ctrl+alt+s",
+        "when": "workspaceFolderCount > 0"
+      },
+      {
+        "command": "quickAgentShift.generateSolReview",
+        "key": "ctrl+alt+r",
+        "when": "workspaceFolderCount > 0"
+      },
+      {
+        "command": "quickAgentShift.generateTerraImplement",
+        "key": "ctrl+alt+t",
+        "when": "workspaceFolderCount > 0"
+      }
+    ],
+    "configuration": {
+      "title": "Quick Agent Shifting",
+      "properties": {
+        "quickAgentShift.hubPath": {
+          "type": "string",
+          "default": "O:\\Projects\\Personal\\Quick agent shifting",
+          "description": "Path to the shared Quick Agent Shifting hub folder."
+        },
+        "quickAgentShift.defaultTaskPrompt": {
+          "type": "string",
+          "default": "Describe the current task, goal, and next action.",
+          "description": "Default prompt shown when a task does not have a title yet."
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "quickAgentShift.pickRole"
+        },
+        {
+          "command": "quickAgentShift.generateSolReview"
+        },
+        {
+          "command": "quickAgentShift.generateTerraImplement"
+        },
+        {
+          "command": "quickAgentShift.generateFableReview"
+        },
+        {
+          "command": "quickAgentShift.generateOpusPlan"
+        },
+        {
+          "command": "quickAgentShift.generateCodexImplement"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5"
+  }
+}

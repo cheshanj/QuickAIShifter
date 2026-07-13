@@ -1,0 +1,16 @@
+# Dependencies and compiled output
+node_modules/
+out/
+*.vsix
+
+# Generated local handoff prompts
+handoffs/*.md
+!handoffs/.gitkeep
+
+# Runtime session data
+state/sessions/*.json
+.shift/
+
+# Local editor/system noise
+.DS_Store
+Thumbs.db
